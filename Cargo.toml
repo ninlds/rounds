@@ -1,0 +1,28 @@
+[package]
+name = "rounds"
+version = "0.1.0"
+edition = "2024"
+description = "Cross-platform round timer that blocks distracting sites, built with Rune."
+repository = "https://github.com/ninlds/rounds"
+license = "MIT"
+readme = "README.md"
+keywords = ["pomodoro", "timer", "focus", "productivity", "blocker"]
+# Rune isn't on crates.io, so this can't be either.
+publish = false
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+rune = { git = "https://github.com/anomalyco/rune", rev = "1e5d03304502a6ab1e0d1896f06fcc160400852f" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 1
+
+[profile.release]
+lto = "thin"
+strip = true
